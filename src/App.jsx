@@ -121,27 +121,29 @@ function Header() {
 function Hero() {
   return (
     <section className="hero" id="top">
-      <Rings />
-      <div className="hero-text">
-        <h1>
-          Двое на<br />участке
-        </h1>
-        <p className="hero-lead">
-          Спилим дерево, распилим на дрова, скосим траву, вывезем мусор. {brand.area}.
-        </p>
-        <div className="actions">
-          <a className="btn" href={'tel:' + brand.phoneTel}>
-            Позвонить
-          </a>
-          <a className="btn ghost" href={brand.whatsapp} target="_blank" rel="noreferrer">
-            Написать в WhatsApp
-          </a>
+      <div className="hero-inner">
+        <Rings />
+        <div className="hero-text">
+          <h1>
+            Двое на<br />участке
+          </h1>
+          <p className="hero-lead">
+            Спилим дерево, распилим на дрова, скосим траву, вывезем мусор. {brand.area}.
+          </p>
+          <div className="actions">
+            <a className="btn" href={'tel:' + brand.phoneTel}>
+              Позвонить
+            </a>
+            <a className="btn ghost" href={brand.whatsapp} target="_blank" rel="noreferrer">
+              Написать в WhatsApp
+            </a>
+          </div>
+          <ul className="facts">
+            <li>Выезд бесплатно</li>
+            <li>Цену называем до работы</li>
+            <li>Оплата после</li>
+          </ul>
         </div>
-        <ul className="facts">
-          <li>Выезд бесплатно</li>
-          <li>Цену называем до работы</li>
-          <li>Оплата после</li>
-        </ul>
       </div>
     </section>
   );

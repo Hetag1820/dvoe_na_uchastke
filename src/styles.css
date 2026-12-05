@@ -23,6 +23,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
+body { overflow-x: clip; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
@@ -126,6 +127,10 @@ a { color: inherit; }
 /* ---------- hero ---------- */
 .hero {
   position: relative;
+  overflow: hidden; /* anything that sticks out of the screen is cut off */
+}
+.hero-inner {
+  position: relative;
   min-height: 100svh;
   display: flex;
   align-items: center;
@@ -194,7 +199,7 @@ a { color: inherit; }
 /* ---------- sheets: panels that scroll over the fixed background ---------- */
 .sheet {
   position: relative;
-  max-width: 1120px;
+  width: min(1120px, calc(100% - clamp(1.6rem, 6vw, 4rem)));
   margin: 0 auto clamp(3rem, 9vh, 7rem);
   padding: clamp(1.6rem, 5vw, 3.5rem);
   background: rgba(23, 20, 16, 0.76);
@@ -203,7 +208,6 @@ a { color: inherit; }
   border: 1px solid var(--line);
   border-radius: 28px;
 }
-main { padding: 0 clamp(0.8rem, 3vw, 2rem); }
 .sheet h2 {
   margin: 0 0 2rem;
   font-family: var(--font-head);
