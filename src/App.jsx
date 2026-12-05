@@ -7,11 +7,19 @@ import { Backdrop, Rings } from './art.jsx';
 // Feeds scroll position to CSS so the fixed background can drift slower than the page
 function useParallax() {
   useEffect(() => {
+    const root = document.documentElement;
+    const touch = window.matchMedia('(hover: none)').matches; // phones: parallax off
     let raf = 0;
+    let wasScrolled = null;
     const update = () => {
       raf = 0;
-      document.documentElement.style.setProperty('--sy', String(window.scrollY));
-      document.documentElement.classList.toggle('scrolled', window.scrollY > 24);
+      const y = window.scrollY;
+      if (!touch) root.style.setProperty('--sy', String(y));
+      const now = y > 24;
+      if (now !== wasScrolled) {
+        wasScrolled = now;
+        root.classList.toggle('scrolled', now);
+      }
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
